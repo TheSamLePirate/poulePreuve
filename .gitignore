@@ -1,0 +1,9 @@
+node_modules/
+dist/
+bin/
+release/
+vendor/**/_build/
+.DS_Store
+!vendor/microml/bin/
+!vendor/microml/bin/poule.ml
+!vendor/microml/bin/dune
