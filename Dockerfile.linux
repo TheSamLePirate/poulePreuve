@@ -1,0 +1,12 @@
+# Build and exercise the Linux package; no host OCaml/Bun installation required.
+FROM oven/bun:1.3.14 AS bun
+FROM debian:trixie AS build
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev ocaml ocaml-dune menhir libmenhir-ocaml-dev ca-certificates tar && rm -rf /var/lib/apt/lists/*
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+WORKDIR /app
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
+COPY . .
+RUN bun run typecheck && bun run package && bun test && bun scripts/smoke-package.ts
+FROM scratch AS artifacts
+COPY --from=build /app/release/ /

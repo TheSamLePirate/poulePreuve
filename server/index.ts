@@ -1,3 +1,4 @@
+import { browserCommand } from './platform.ts';
 import { fileURLToPath } from 'node:url';
 import { resolve, sep } from 'node:path';
 import { checkSource, poulePath } from './check.ts';
@@ -31,3 +32,11 @@ const server = Bun.serve({
   },
 });
 console.log(`Preuve : ${server.url}`);
+
+// Open only once the socket is bound, using the actual port (including PORT=0).
+if (process.argv.includes('--open')) {
+  try {
+    const child = Bun.spawn(browserCommand(server.url.href), { stdout: 'ignore', stderr: 'ignore' });
+    void child.exited.then(code => { if (code) console.log(`Ouvre ${server.url} dans ton navigateur.`); });
+  } catch { console.log(`Ouvre ${server.url} dans ton navigateur.`); }
+}

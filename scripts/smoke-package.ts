@@ -1,7 +1,8 @@
+import { platformFiles } from '../server/platform.ts';
 import { resolve } from 'node:path';
 import { parsePouleOutput, POULE_EXAMPLES } from '../src/core/poule.ts';
 const cwd = resolve(`release/preuve-${process.platform}-${process.arch}`);
-const child = Bun.spawn(['./bun', 'server/index.ts'], { cwd, env: { ...process.env, PORT: '0' }, stdout: 'pipe', stderr: 'inherit' });
+const child = Bun.spawn([resolve(cwd, platformFiles().bun), 'server/index.ts'], { cwd, env: { ...process.env, PORT: '0' }, stdout: 'pipe', stderr: 'inherit' });
 try {
   const reader = child.stdout.getReader();
   const { value } = await reader.read();

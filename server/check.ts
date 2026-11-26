@@ -1,8 +1,9 @@
+import { platformFiles } from './platform.ts';
 import { fileURLToPath } from 'node:url';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
-export const poulePath = resolve(process.env.POULE_BIN || fileURLToPath(new URL('../bin/poule', import.meta.url)));
+export const poulePath = resolve(process.env.POULE_BIN || fileURLToPath(new URL(`../bin/${platformFiles().poule}`, import.meta.url)));
 export async function checkSource(source: string) {
   const work = await mkdtemp(join(tmpdir(), 'preuve-'));
   const token = crypto.randomUUID();
